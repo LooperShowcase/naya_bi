@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolleyHub Pro Shop | Official Equipment & Gear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- External Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Prevent Light/Dark Flash on Load -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('volleyhub-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 text-ink-900 antialiased">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-skyvolley/95 backdrop-blur-md border-b border-skyvolley-dark/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-sunvolley border-2 border-ink-900 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20"></path>
+                            <path d="M2 12a14.5 14.5 0 0 1 20 0"></path>
+                            <path d="M4.93 4.93c4.2 3.1 9.94 3.1 14.14 0"></path>
+                        </svg>
+                    </div>
+                    <span class="font-display text-2xl tracking-wider uppercase text-ink-950 font-bold">
+                        Volley<span class="px-1.5 py-0.5 ml-0.5 rounded bg-ink-950 text-sunvolley">Hub</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="index.html#overview" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Overview</a>
+                    <a href="index.html#history" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">History</a>
+                    <a href="index.html#importance" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Importance &amp; Benefits</a>
+                    <a href="index.html#equipment" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Equipment</a>
+                    <a href="shop.html" class="text-sm font-bold text-ink-950 underline decoration-2 underline-offset-4 transition-all">Shop</a>
+
+                    <!-- Light/Dark Mode Toggle (Desktop) -->
+                    <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode"
+                        class="px-3 py-2 rounded-xl bg-white/80 hover:bg-white text-ink-950 border-2 border-ink-950 text-sm font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                        <span id="theme-icon">🌙</span>
+                        <span id="theme-label" class="hidden lg:inline">Dark</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button id="open-cart-btn" class="relative px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 border-2 border-ink-950 text-sm font-bold shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span>Cart</span>
+                        <span id="cart-count" class="px-1.5 py-0.2 rounded-full bg-ink-950 text-sunvolley text-xs">0</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile Theme, Cart & Menu -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="mobile-theme-btn" type="button" aria-label="Toggle Dark Mode"
+                        class="px-2.5 py-1.5 rounded-xl bg-white/80 text-ink-950 border border-ink-950 text-xs font-bold cursor-pointer">
+                        <span id="mobile-theme-icon">🌙</span>
+                    </button>
+                    <button id="mobile-cart-btn" class="px-3 py-1.5 rounded-xl bg-sunvolley border border-ink-950 text-ink-950 text-xs font-bold flex items-center gap-1 cursor-pointer">
+                        <span>Cart</span>
+                        <span id="mobile-cart-count" class="px-1.5 rounded-full bg-ink-950 text-sunvolley">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-xl text-ink-950 hover:bg-skyvolley-dark/40 focus:outline-none cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-skyvolley border-t border-skyvolley-dark/40 px-4 pt-2 pb-4 space-y-2">
+            <a href="index.html#overview" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Overview</a>
+            <a href="index.html#history" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">History</a>
+            <a href="index.html#importance" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Importance &amp; Benefits</a>
+            <a href="index.html#equipment" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Equipment</a>
+            <a href="shop.html" class="block px-3 py-2 rounded-xl text-base font-bold bg-white/60 text-ink-950">Shop</a>
+            <a href="index.html#game-arena" class="block px-3 py-2 rounded-xl text-base font-bold bg-sunvolley text-ink-950 border border-ink-900/15 text-center mt-2">Play Game</a>
+        </div>
+    </header>
+
+    <!-- Shop Hero Banner -->
+    <section class="relative bg-skyvolley text-ink-950 overflow-hidden border-b border-skyvolley-dark/40">
+        <div class="absolute inset-0 opacity-60 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sunvolley blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-white blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sunvolley border border-ink-900/15 text-ink-950 text-xs font-bold uppercase tracking-wider shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-ink-950 animate-pulse"></span>
+                        <span>Official Gear &amp; Pro Apparel</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-tight text-ink-950">
+                        Equip Your Game <span class="inline-block px-3 py-0.5 rounded-2xl bg-sunvolley border-2 border-ink-950 shadow-sm text-ink-950">Like A Pro</span>
+                    </h1>
+
+                    <p class="text-lg text-ink-800 font-medium leading-relaxed max-w-2xl">
+                        From FIVB-approved match balls to high-traction court shoes and impact-absorbing knee pads—everything engineered to dominate indoor and beach courts.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold border-2 border-ink-950 shadow-md transition-all">
+                            Browse Catalog
+                        </a>
+                        <a href="#starter-bundle" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-ink-950 font-bold border-2 border-ink-950/20 shadow-sm transition-all">
+                            View Bundle Deal
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Featured Spotlight Deal -->
+                <div class="lg:col-span-5">
+                    <div class="featured-card bg-white rounded-3xl p-6 sm:p-8 border-2 border-ink-950 shadow-xl relative">
+                        <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-sunvolley border-2 border-ink-950 text-xs font-bold uppercase tracking-wider text-ink-950 shadow-sm">
+                            20% Off Season Kickoff
+                        </span>
+                        <div class="flex items-center gap-5">
+                            <div class="w-20 h-20 shrink-0 rounded-2xl bg-skyvolley border-2 border-ink-950 flex items-center justify-center">
+                                <svg class="w-11 h-11 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 2a14.5 14.5 0 0 0 0 20"></path>
+                                    <path d="M2 12a14.5 14.5 0 0 1 20 0"></path>
+                                    <path d="M4.93 4.93c4.2 3.1 9.94 3.1 14.14 0"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-ink-800">Featured Match Ball</span>
+                                <h2 class="font-display text-2xl font-bold text-ink-950 uppercase">VolleyHub Pro V200 Match Ball</h2>
+                                <div class="flex items-center gap-3 mt-1">
+                                    <span class="font-display text-2xl font-bold text-ink-950">$69.99</span>
+                                    <span class="text-sm text-slate-400 line-through font-semibold">$89.99</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-ink-800 mt-4 leading-relaxed">
+                            18-panel aerodynamic dimpled microfiber cover with anti-sweat coating for pinpoint setting and stable float serves.
+                        </p>
+                        <button onclick="addToCart('VolleyHub Pro V200 Match Ball', 69.99)" class="mt-5 w-full py-3 rounded-xl bg-ink-950 hover:bg-ink-800 text-sunvolley font-bold text-sm uppercase tracking-wider transition-all cursor-pointer">
+                            + Add Featured Ball to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <section id="catalog" class="py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-skyvolley text-ink-950 font-bold tracking-wider uppercase text-xs">Court-Tested Equipment</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 uppercase mt-3">
+                    Volleyball Gear &amp; Apparel
+                </h2>
+                <div class="w-24 h-2 bg-sunvolley border border-ink-950/20 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-buttons">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl bg-ink-950 text-sunvolley font-bold text-sm border-2 border-ink-950 transition-all cursor-pointer">All Gear</button>
+                <button data-filter="balls" class="filter-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-skyvolley text-ink-950 font-bold text-sm border-2 border-ink-950/15 transition-all cursor-pointer">Volleyballs</button>
+                <button data-filter="footwear" class="filter-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-skyvolley text-ink-950 font-bold text-sm border-2 border-ink-950/15 transition-all cursor-pointer">Court Shoes</button>
+                <button data-filter="protection" class="filter-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-skyvolley text-ink-950 font-bold text-sm border-2 border-ink-950/15 transition-all cursor-pointer">Pads &amp; Sleeves</button>
+                <button data-filter="court" class="filter-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-skyvolley text-ink-950 font-bold text-sm border-2 border-ink-950/15 transition-all cursor-pointer">Nets &amp; Training</button>
+                <button data-filter="apparel" class="filter-btn px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-skyvolley text-ink-950 font-bold text-sm border-2 border-ink-950/15 transition-all cursor-pointer">Apparel</button>
+            </div>
+
+            <!-- Products Grid (8 Items) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="products-grid">
+
+                <!-- Product 1: Indoor Match Ball -->
+                <div data-category="balls" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-sunvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">FIVB Spec</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Volleyballs</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-skyvolley/30 border border-skyvolley flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 2a14.5 14.5 0 0 0 0 20"></path>
+                                <path d="M2 12a14.5 14.5 0 0 1 20 0"></path>
+                                <path d="M4.93 4.93c4.2 3.1 9.94 3.1 14.14 0"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">VolleyHub Pro Match Ball</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            18-panel aerodynamic microfiber cover engineered for crisp setting control and high-visibility spin tracking.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$69.99</span>
+                        <button onclick="addToCart('VolleyHub Pro Match Ball', 69.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Beach Volleyball -->
+                <div data-category="balls" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-skyvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">Outdoor</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Volleyballs</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-sunvolley/40 border border-sunvolley-dark flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">Beach Master Sand Ball</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            Water-resistant stitched synthetic leather built to resist coastal winds, sand abrasion, and sun glare.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$44.99</span>
+                        <button onclick="addToCart('Beach Master Sand Ball', 44.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Court Shoes -->
+                <div data-category="footwear" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-sunvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">Best Seller</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Footwear</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-skyvolley/30 border border-skyvolley flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M3 16l3-9 5 3 4-2 6 6v4H3v-2z"></path>
+                                <path d="M3 18h18"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">AeroJump Court Shoes</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            Non-marking natural gum-rubber outsole with forefoot spring plate and shock-absorbing heel cushioning.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$119.99</span>
+                        <button onclick="addToCart('AeroJump Court Shoes', 119.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Knee Pads -->
+                <div data-category="protection" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-skyvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">Essential</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Protection</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-sunvolley/40 border border-sunvolley-dark flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">ImpactGuard Knee Pads</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            Contoured high-density EVA foam padding inside a breathable, anti-slip stretch sleeve for fearless floor digs.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$29.99</span>
+                        <button onclick="addToCart('ImpactGuard Knee Pads', 29.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5: Passing Sleeves -->
+                <div data-category="protection" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-sunvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">Top Rated</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Protection</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-skyvolley/30 border border-skyvolley flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M14.5 4h-5L7 20h10L14.5 4z"></path>
+                                <line x1="8.5" y1="10" x2="15.5" y2="10"></line>
+                                <line x1="8" y1="15" x2="16" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">Forearm Pass Sleeves</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            Cushioned forearm zones absorb hard-driven spike impact while keeping muscles warm and sweat-free.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$24.99</span>
+                        <button onclick="addToCart('Forearm Pass Sleeves', 24.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6: Regulation Net & Antennae -->
+                <div data-category="court" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-skyvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">Pro Grade</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Court Gear</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-sunvolley/40 border border-sunvolley-dark flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="2" y="6" width="20" height="8" rx="1"></rect>
+                                <line x1="7" y1="6" x2="7" y2="14"></line>
+                                <line x1="12" y1="6" x2="12" y2="14"></line>
+                                <line x1="17" y1="6" x2="17" y2="14"></line>
+                                <line x1="2" y1="10" x2="22" y2="10"></line>
+                                <line x1="2" y1="3" x2="2" y2="21"></line>
+                                <line x1="22" y1="3" x2="22" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">Steel-Cable Match Net</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            32-foot competition polyethylene mesh with aircraft-grade steel top cable, side dowels, and boundary antennae.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$149.99</span>
+                        <button onclick="addToCart('Steel-Cable Match Net', 149.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 7: Solo Spike Trainer -->
+                <div data-category="court" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-sunvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">Solo Drill</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Training</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-skyvolley/30 border border-skyvolley flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">Spike &amp; Serve Rebounder</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            Adjustable neoprene ball pouch with heavy-duty elastic cord so you can practice arm-swing mechanics anywhere.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$34.99</span>
+                        <button onclick="addToCart('Spike & Serve Rebounder', 34.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 8: Team Jersey -->
+                <div data-category="apparel" class="product-card group bg-slate-50 rounded-3xl p-6 border-2 border-skyvolley hover:border-ink-950 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-skyvolley border border-ink-950/20 text-xs font-bold uppercase text-ink-950">New Drop</span>
+                            <span class="text-xs font-bold text-ink-800 uppercase">Apparel</span>
+                        </div>
+                        <div class="h-36 rounded-2xl bg-sunvolley/40 border border-sunvolley-dark flex items-center justify-center mb-5 group-hover:scale-102 transition-transform">
+                            <svg class="w-16 h-16 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-ink-950 uppercase mb-2">VolleyHub Pro Team Jersey</h3>
+                        <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                            Ultra-lightweight moisture-wicking athletic jersey designed for unrestricted shoulder mobility during spikes.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                        <span class="font-display text-2xl font-bold text-ink-950">$39.99</span>
+                        <button onclick="addToCart('VolleyHub Pro Team Jersey', 39.99)" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold text-xs uppercase border border-ink-950 shadow-sm transition-all cursor-pointer">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Starter Bundle Deal Banner -->
+    <section id="starter-bundle" class="py-16 bg-skyvolley/30 border-y border-skyvolley">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-sunvolley rounded-3xl p-8 sm:p-12 border-2 border-ink-950 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-4 max-w-2xl">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-ink-950 text-sunvolley text-xs font-bold uppercase tracking-wider">
+                        Save $35 • Complete Player Pack
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 uppercase">
+                        The Court-Ready Starter Kit
+                    </h2>
+                    <p class="text-ink-900 font-medium text-base sm:text-lg leading-relaxed">
+                        Everything you need for tryouts and club practice: includes <strong>1 Indoor Composite Volleyball</strong>, <strong>1 Pair of ImpactGuard Knee Pads</strong>, <strong>Forearm Passing Sleeves</strong>, and a <strong>Heavy-Duty Mesh Ball Bag</strong>.
+                    </p>
+                </div>
+                <div class="bundle-price-box bg-white rounded-2xl p-6 border-2 border-ink-950 text-center shrink-0 w-full sm:w-auto min-w-[250px] shadow-md">
+                    <span class="text-xs font-bold uppercase text-slate-500">Bundle Price</span>
+                    <div class="flex items-center justify-center gap-2 my-1">
+                        <span class="font-display text-4xl font-bold text-ink-950">$99.99</span>
+                        <span class="text-sm text-slate-400 line-through font-bold">$134.99</span>
+                    </div>
+                    <button onclick="addToCart('Court-Ready Starter Kit Bundle', 99.99)" class="mt-4 w-full px-6 py-3.5 rounded-xl bg-ink-950 hover:bg-ink-800 text-sunvolley font-bold text-sm uppercase tracking-wider transition-all cursor-pointer">
+                        Add Bundle to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Store Perks Strip -->
+    <section class="py-14 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="perk-card p-6 rounded-2xl bg-slate-50 border-2 border-skyvolley flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-skyvolley border border-ink-950/15 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-ink-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-ink-950 uppercase">Fast Court-Side Shipping</h3>
+                        <p class="text-sm text-ink-800 mt-1">Free express delivery on all gear orders over $75 within 2–4 business days.</p>
+                    </div>
+                </div>
+
+                <div class="perk-card p-6 rounded-2xl bg-slate-50 border-2 border-skyvolley flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sunvolley border border-ink-950/15 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-ink-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-ink-950 uppercase">30-Day Fit Guarantee</h3>
+                        <p class="text-sm text-ink-800 mt-1">Free size exchanges on court shoes, knee pads, and team jerseys.</p>
+                    </div>
+                </div>
+
+                <div class="perk-card p-6 rounded-2xl bg-slate-50 border-2 border-skyvolley flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-skyvolley border border-ink-950/15 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-ink-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-ink-950 uppercase">Club &amp; School Bulk Rates</h3>
+                        <p class="text-sm text-ink-800 mt-1">Special team discounts when outfitting 10 or more players.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ink-950 text-white py-10 border-t border-skyvolley/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="font-display text-xl tracking-wider uppercase font-bold">
+                    Volley<span class="px-1.5 py-0.5 ml-0.5 rounded bg-sunvolley text-ink-950">Hub</span>
+                </span>
+                <span class="text-slate-400 text-sm">— Official Pro Shop</span>
+            </div>
+            <div class="flex gap-6 text-sm text-slate-300">
+                <a href="index.html" class="hover:text-sunvolley transition-colors">Home Guide</a>
+                <a href="#catalog" class="hover:text-sunvolley transition-colors">Catalog</a>
+                <a href="#starter-bundle" class="hover:text-sunvolley transition-colors">Bundles</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" class="absolute inset-0 bg-ink-950/60 backdrop-blur-xs"></div>
+        <div id="cart-panel" class="absolute right-0 top-0 h-full w-full max-w-md bg-white border-l-2 border-ink-950 shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b-2 border-slate-100">
+                    <h3 class="font-display text-2xl font-bold text-ink-950 uppercase">Your Gear Bag</h3>
+                    <button id="close-cart-btn" class="p-2 rounded-xl hover:bg-slate-100 text-ink-950 font-bold cursor-pointer">✕</button>
+                </div>
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <p class="text-sm text-slate-500 text-center py-10">Your gear bag is empty. Add equipment from the shop!</p>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t-2 border-slate-100 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-ink-800">Subtotal</span>
+                    <span id="cart-total" class="font-display text-2xl font-bold text-ink-950">$0.00</span>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold uppercase tracking-wider border-2 border-ink-950 shadow-md transition-all cursor-pointer">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Theme, Shop & Menu Scripts -->
+    <script>
+        // Light & Dark Mode Toggle Logic
+        const htmlEl = document.documentElement;
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+        const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+
+        function syncThemeUI(isDark) {
+            const icon = isDark ? '☀️' : '🌙';
+            const label = isDark ? 'Light' : 'Dark';
+            if (themeIcon) themeIcon.textContent = icon;
+            if (themeLabel) themeLabel.textContent = label;
+            if (mobileThemeIcon) mobileThemeIcon.textContent = icon;
+        }
+
+        function toggleTheme() {
+            const isDark = !htmlEl.classList.contains('dark');
+            htmlEl.classList.toggle('dark', isDark);
+            localStorage.setItem('volleyhub-theme', isDark ? 'dark' : 'light');
+            syncThemeUI(isDark);
+        }
+
+        syncThemeUI(htmlEl.classList.contains('dark'));
+
+        document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+        document.getElementById('mobile-theme-btn')?.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Category Filter Logic
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-ink-950', 'text-sunvolley');
+                    b.classList.add('bg-slate-100', 'text-ink-950');
+                });
+                btn.classList.remove('bg-slate-100');
+                btn.classList.add('active', 'bg-ink-950', 'text-sunvolley');
+
+                const category = btn.getAttribute('data-filter');
+                productCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Shopping Cart State
+        let cart = [];
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartCountEl = document.getElementById('cart-count');
+        const mobileCartCountEl = document.getElementById('mobile-cart-count');
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+        document.getElementById('mobile-cart-btn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+        document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+        document.getElementById('cart-backdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            cartDrawer.classList.remove('hidden');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            cartCountEl.textContent = totalQty;
+            mobileCartCountEl.textContent = totalQty;
+            cartTotalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Your gear bag is empty. Add equipment from the shop!</p>`;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item-row flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-skyvolley">
+                    <div>
+                        <p class="font-bold text-sm text-ink-950">${item.name}</p>
+                        <p class="text-xs text-ink-800 mt-0.5">$${item.price.toFixed(2)} × ${item.qty}</p>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-xs font-bold text-red-500 hover:underline cursor-pointer">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                alert('Your gear bag is empty!');
+                return;
+            }
+            alert('Thank you for your VolleyHub order! Your gear is being prepared for court-side dispatch.');
+            cart = [];
+            updateCartUI();
+            cartDrawer.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

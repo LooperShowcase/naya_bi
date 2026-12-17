@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volleyball | History, Importance & Equipment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald for athletic headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js for procedural arcade sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- External Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Prevent Light/Dark Flash on Load -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('volleyhub-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 text-ink-900 antialiased">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-skyvolley/95 backdrop-blur-md border-b border-skyvolley-dark/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-sunvolley border-2 border-ink-900 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Volleyball Icon -->
+                        <svg class="w-6 h-6 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20"></path>
+                            <path d="M2 12a14.5 14.5 0 0 1 20 0"></path>
+                            <path d="M4.93 4.93c4.2 3.1 9.94 3.1 14.14 0"></path>
+                        </svg>
+                    </div>
+                    <span class="font-display text-2xl tracking-wider uppercase text-ink-950 font-bold">
+                        Volley<span class="px-1.5 py-0.5 ml-0.5 rounded bg-ink-950 text-sunvolley">Hub</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#overview" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Overview</a>
+                    <a href="#history" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">History</a>
+                    <a href="#importance" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Importance &amp; Benefits</a>
+                    <a href="#equipment" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Equipment</a>
+                    <a href="shop.html" class="text-sm font-semibold text-ink-900 hover:text-ink-950 hover:underline decoration-2 underline-offset-4 transition-all">Shop</a>
+
+                    <!-- Light/Dark Mode Toggle (Desktop) -->
+                    <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode"
+                        class="px-3 py-2 rounded-xl bg-white/80 hover:bg-white text-ink-950 border-2 border-ink-950 text-sm font-bold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                        <span id="theme-icon">🌙</span>
+                        <span id="theme-label" class="hidden lg:inline">Dark</span>
+                    </button>
+
+                    <a href="#game-arena" class="px-4 py-2 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 border border-ink-900/20 text-sm font-bold shadow-sm transition-all">Play Game</a>
+                </nav>
+
+                <!-- Mobile Theme & Menu Controls -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="mobile-theme-btn" type="button" aria-label="Toggle Dark Mode"
+                        class="px-2.5 py-1.5 rounded-xl bg-white/80 text-ink-950 border border-ink-950 text-xs font-bold cursor-pointer">
+                        <span id="mobile-theme-icon">🌙</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-xl text-ink-950 hover:bg-skyvolley-dark/40 focus:outline-none cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-skyvolley border-t border-skyvolley-dark/40 px-4 pt-2 pb-4 space-y-2">
+            <a href="#overview" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Overview</a>
+            <a href="#history" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">History</a>
+            <a href="#importance" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Importance &amp; Benefits</a>
+            <a href="#equipment" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Equipment</a>
+            <a href="shop.html" class="block px-3 py-2 rounded-xl text-base font-semibold text-ink-950 hover:bg-white/50">Shop</a>
+            <a href="#game-arena" class="block px-3 py-2 rounded-xl text-base font-bold bg-sunvolley text-ink-950 border border-ink-900/15 text-center mt-2">Play Game</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="overview" class="relative bg-skyvolley text-ink-950 overflow-hidden border-b border-skyvolley-dark/40">
+        <!-- Decorative Background Accent -->
+        <div class="absolute inset-0 opacity-60 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sunvolley blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-white blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sunvolley border border-ink-900/15 text-ink-950 text-xs font-bold uppercase tracking-wider shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-ink-950 animate-pulse"></span>
+                        <span>Global Indoor &amp; Beach Sport</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-tight text-ink-950">
+                        The Art, Power &amp; Precision of <span class="inline-block px-3 py-0.5 rounded-2xl bg-sunvolley border-2 border-ink-950 text-ink-950 shadow-sm">Volleyball</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-ink-800 font-medium leading-relaxed">
+                        Volleyball is a fast-paced team sport where two teams of six players (in indoor play) are separated by a high net. Each team tries to score points by grounding a ball on the other team's court under organized rules.
+                    </p>
+
+                    <!-- Quick Key Facts Row -->
+                    <div class="grid grid-cols-3 gap-4 pt-2">
+                        <div class="bg-white/90 backdrop-blur-sm border border-ink-900/10 p-4 rounded-2xl shadow-sm">
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-ink-950">1895</p>
+                            <p class="text-xs sm:text-sm text-ink-800 font-medium mt-1">Year Invented</p>
+                        </div>
+                        <div class="bg-sunvolley border border-ink-900/15 p-4 rounded-2xl shadow-sm">
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-ink-950">6 vs 6</p>
+                            <p class="text-xs sm:text-sm text-ink-800 font-medium mt-1">Indoor Players</p>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur-sm border border-ink-900/10 p-4 rounded-2xl shadow-sm">
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-ink-950">3 Hits</p>
+                            <p class="text-xs sm:text-sm text-ink-800 font-medium mt-1">Max Per Side</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#game-arena" class="px-6 py-3.5 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-bold border-2 border-ink-950 shadow-md transition-all">
+                            Play Mini-Game
+                        </a>
+                        <a href="#history" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-ink-950 font-bold border-2 border-ink-950/20 shadow-sm transition-all">
+                            Explore History
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Featured Image Column -->
+                <div class="lg:col-span-6">
+                    <div class="relative group">
+                        <div class="absolute -inset-2 bg-sunvolley rounded-3xl opacity-80 group-hover:opacity-100 transition duration-500 border-2 border-ink-950/15"></div>
+                        <div class="relative bg-white rounded-3xl overflow-hidden border-2 border-ink-950 shadow-xl">
+                            <img 
+                                src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Triple_block_%28Serbia_vs_China%2C_Grand_Prix_2017%29.jpg" 
+                                alt="Triple block during Serbia vs China volleyball match at the 2017 World Grand Prix" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x550/91E2FF/0F172A?text=Volleyball+Triple+Block';"
+                                class="w-full h-auto object-cover aspect-[4/3] transform group-hover:scale-102 transition-transform duration-500"
+                            >
+                            <div class="p-4 sm:p-5 bg-white border-t-2 border-ink-950 flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded bg-sunvolley text-xs font-bold uppercase tracking-wider text-ink-950 mb-1">Defensive Mastery</span>
+                                    <p class="text-sm text-ink-900 font-semibold">Triple Block in Action — Serbia vs. China (FIVB World Grand Prix)</p>
+                                </div>
+                                <span class="shrink-0 px-3 py-1 rounded-lg bg-skyvolley text-xs font-bold text-ink-950 border border-ink-950/15">Indoor Play</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-block px-3 py-1 rounded-full bg-skyvolley text-ink-950 font-bold tracking-wider uppercase text-xs">Heritage &amp; Evolution</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 uppercase mt-3">
+                    History of Volleyball
+                </h2>
+                <div class="w-24 h-2 bg-sunvolley border border-ink-950/20 mx-auto rounded-full mt-4 mb-6"></div>
+                <p class="text-lg text-ink-800 leading-relaxed">
+                    Volleyball was invented in <strong>1895</strong> by <strong>William G. Morgan</strong>, a physical education director at the YMCA in Holyoke, Massachusetts. What started as a gentle recreational pastime quickly evolved into one of the world's most dynamic athletic competitions.
+                </p>
+            </div>
+
+            <!-- Timeline Feature Banner -->
+            <div class="bg-skyvolley rounded-3xl p-6 sm:p-10 text-ink-950 shadow-md mb-12 border-2 border-ink-950/15">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-sunvolley text-ink-950 border border-ink-950/20 text-xs font-bold uppercase tracking-wider mb-2">
+                            Origins &amp; Early Evolution (1895–1900)
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink-950">From "Mintonette" to Global Phenomenon</h3>
+                    </div>
+                    <div class="text-sm text-ink-900 font-medium max-w-md bg-white/80 p-4 rounded-2xl border border-ink-950/10">
+                        Morgan designed the sport specifically for older YMCA members who found the newly invented game of basketball too physically demanding.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Milestone Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Milestone 1: Mintonette -->
+                <div class="bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-xl bg-skyvolley text-ink-950 font-display font-bold text-sm">1895</span>
+                            <div class="w-10 h-10 rounded-2xl bg-sunvolley border border-ink-950/15 text-ink-950 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-ink-950 uppercase mb-3">Mintonette</h4>
+                        <p class="text-ink-800 text-sm leading-relaxed">
+                            Morgan created the game—originally called <strong>Mintonette</strong>—as a less strenuous indoor alternative to basketball for older YMCA members in Holyoke, Massachusetts.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-bold text-ink-900">
+                        YMCA Holyoke, MA
+                    </div>
+                </div>
+
+                <!-- Milestone 2: Mixed Influences -->
+                <div class="bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-xl bg-skyvolley text-ink-950 font-display font-bold text-sm">1895</span>
+                            <div class="w-10 h-10 rounded-2xl bg-sunvolley border border-ink-950/15 text-ink-950 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-ink-950 uppercase mb-3">Mixed Influences</h4>
+                        <p class="text-ink-800 text-sm leading-relaxed">
+                            He blended elements from several sports: the <strong>ball from basketball</strong>, the <strong>net (raised to 6 ft 6 in) from tennis</strong>, the <strong>use of hands from handball</strong>, and <strong>innings (later sets) from baseball</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-bold text-ink-900">
+                        4 Sports Combined
+                    </div>
+                </div>
+
+                <!-- Milestone 3: Name Change -->
+                <div class="bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-xl bg-skyvolley text-ink-950 font-display font-bold text-sm">1896</span>
+                            <div class="w-10 h-10 rounded-2xl bg-sunvolley border border-ink-950/15 text-ink-950 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-ink-950 uppercase mb-3">Name Change</h4>
+                        <p class="text-ink-800 text-sm leading-relaxed">
+                            During an exhibition match at Springfield College, <strong>Professor Alfred Halstead</strong> suggested renaming it <strong>volleyball</strong> because the players continuously volleyed the ball back and forth over the net.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-bold text-ink-900">
+                        Springfield College Exhibition
+                    </div>
+                </div>
+
+                <!-- Milestone 4: Custom Equipment -->
+                <div class="bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-xl bg-skyvolley text-ink-950 font-display font-bold text-sm">1900</span>
+                            <div class="w-10 h-10 rounded-2xl bg-sunvolley border border-ink-950/15 text-ink-950 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-ink-950 uppercase mb-3">Custom Equipment</h4>
+                        <p class="text-ink-800 text-sm leading-relaxed">
+                            A basketball bladder proved too light and a full basketball too heavy, so <strong>A.G. Spalding &amp; Brothers</strong> engineered and produced the first custom leather volleyball by 1900.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-bold text-ink-900">
+                        First Official Ball Design
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importance & Benefits Section -->
+    <section id="importance" class="py-20 bg-skyvolley/30 border-y border-skyvolley">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-block px-3 py-1 rounded-full bg-sunvolley border border-ink-950/15 text-ink-950 font-bold tracking-wider uppercase text-xs">Why Play Volleyball?</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 uppercase mt-3">
+                    Importance &amp; Benefits of Volleyball
+                </h2>
+                <div class="w-24 h-2 bg-skyvolley border border-ink-950/20 mx-auto rounded-full mt-4 mb-6"></div>
+                <p class="text-lg text-ink-800 leading-relaxed">
+                    More than just an exciting competitive sport, volleyball develops total-body athleticism, sharpens cognitive reflexes, and builds unbreakable team chemistry.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border-2 border-skyvolley flex flex-col sm:flex-row gap-6 items-start hover:border-ink-950 transition-colors">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-skyvolley text-ink-950 border border-ink-950/15 flex items-center justify-center shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Teamwork &amp; Communication</h3>
+                        <p class="text-ink-800 leading-relaxed">
+                            Unlike many sports where one player can carry the ball alone, volleyball rules forbid consecutive touches by the same player. Success demands constant vocal communication, trust, and seamless <em>pass-set-spike</em> coordination.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border-2 border-skyvolley flex flex-col sm:flex-row gap-6 items-start hover:border-ink-950 transition-colors">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-sunvolley text-ink-950 border border-ink-950/15 flex items-center justify-center shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Full-Body Physical Fitness</h3>
+                        <p class="text-ink-800 leading-relaxed">
+                            Explosive vertical jumps strengthen the quadriceps, calves, and glutes, while spiking, blocking, and serving tone the shoulders, arms, and core. Fast-paced rallies also boost cardiovascular endurance and metabolic health.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border-2 border-skyvolley flex flex-col sm:flex-row gap-6 items-start hover:border-ink-950 transition-colors">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-sunvolley text-ink-950 border border-ink-950/15 flex items-center justify-center shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Agility, Speed &amp; Reflexes</h3>
+                        <p class="text-ink-800 leading-relaxed">
+                            Players must react in fractions of a second to high-velocity spikes and unexpected deflections. Lateral shuffling, diving digs, and rapid transitions dramatically enhance hand-eye coordination and dynamic balance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="bg-white rounded-3xl p-8 shadow-md border-2 border-skyvolley flex flex-col sm:flex-row gap-6 items-start hover:border-ink-950 transition-colors">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-skyvolley text-ink-950 border border-ink-950/15 flex items-center justify-center shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Mental Focus &amp; Resilience</h3>
+                        <p class="text-ink-800 leading-relaxed">
+                            Because every rally awards a point under modern rally scoring, players learn to stay composed under pressure, read opponent body language, and bounce back immediately from errors with positive momentum.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Essential Equipment Section -->
+    <section id="equipment" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-block px-3 py-1 rounded-full bg-skyvolley text-ink-950 font-bold tracking-wider uppercase text-xs">Gear Up for the Court</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 uppercase mt-3">
+                    Essential Volleyball Equipment
+                </h2>
+                <div class="w-24 h-2 bg-sunvolley border border-ink-950/20 mx-auto rounded-full mt-4 mb-6"></div>
+                <p class="text-lg text-ink-800 leading-relaxed">
+                    Volleyball requires minimal gear to get started, yet each piece of official equipment is carefully engineered for safety, precision, and high-flying performance.
+                </p>
+            </div>
+
+            <!-- Equipment Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Equipment 1: The Volleyball -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley hover:bg-skyvolley/20 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-2xl bg-sunvolley border-2 border-ink-950 text-ink-950 flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20"></path>
+                            <path d="M2 12a14.5 14.5 0 0 1 20 0"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Volleyball</h3>
+                    <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                        Crafted from genuine or synthetic composite leather panels for superior grip, flight stability, and soft touch during passes and sets.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-semibold text-ink-900 border-t border-slate-200 pt-4">
+                        <li>• Circumference: 65–67 cm</li>
+                        <li>• Weight: 260–280 grams</li>
+                        <li>• Pressure: 4.26–4.61 psi</li>
+                    </ul>
+                </div>
+
+                <!-- Equipment 2: Net & Antennae -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley hover:bg-skyvolley/20 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-2xl bg-skyvolley border-2 border-ink-950 text-ink-950 flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="6" width="20" height="8" rx="1"></rect>
+                            <line x1="6" y1="6" x2="6" y2="14"></line>
+                            <line x1="10" y1="6" x2="10" y2="14"></line>
+                            <line x1="14" y1="6" x2="14" y2="14"></line>
+                            <line x1="18" y1="6" x2="18" y2="14"></line>
+                            <line x1="2" y1="10" x2="22" y2="10"></line>
+                            <line x1="2" y1="3" x2="2" y2="21"></line>
+                            <line x1="22" y1="3" x2="22" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Net &amp; Antennae</h3>
+                    <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                        A 1-meter-wide taut mesh spanning the center line, flanked by vertical fiberglass antennae that mark the legal crossing space.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-semibold text-ink-900 border-t border-slate-200 pt-4">
+                        <li>• Men's Height: 2.43 m (7 ft 11⅝ in)</li>
+                        <li>• Women's Height: 2.24 m (7 ft 4⅛ in)</li>
+                        <li>• Antennae Extend: 80 cm above net</li>
+                    </ul>
+                </div>
+
+                <!-- Equipment 3: Court Shoes -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley hover:bg-skyvolley/20 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-2xl bg-sunvolley border-2 border-ink-950 text-ink-950 flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 16l3-9 5 3 4-2 6 6v4H3v-2z"></path>
+                            <path d="M3 18h18"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Court Shoes</h3>
+                    <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                        Lightweight athletic shoes with non-marking rubber outsoles for instant lateral grip and cushioned landings after high jumps.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-semibold text-ink-900 border-t border-slate-200 pt-4">
+                        <li>• Non-marking gum/rubber tread</li>
+                        <li>• Shock-absorbing heel &amp; forefoot</li>
+                        <li>• Ankle stability &amp; breathability</li>
+                    </ul>
+                </div>
+
+                <!-- Equipment 4: Knee Pads -->
+                <div class="group bg-slate-50 rounded-3xl p-7 border-2 border-skyvolley hover:bg-skyvolley/20 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 rounded-2xl bg-skyvolley border-2 border-ink-950 text-ink-950 flex items-center justify-center mb-6 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-ink-950 uppercase mb-2">Knee Pads</h3>
+                    <p class="text-ink-800 text-sm leading-relaxed mb-4">
+                        Padded sleeves worn over the knees to cushion hard floor contact during diving saves, digs, and defensive slides.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-semibold text-ink-900 border-t border-slate-200 pt-4">
+                        <li>• High-density foam impact shield</li>
+                        <li>• Snug, non-slip stretch fit</li>
+                        <li>• Protects patella &amp; joint skin</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volleyball Arcade Mini-Game Section -->
+    <section id="game-arena" class="py-20 bg-skyvolley/30 border-t border-skyvolley">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-sunvolley border border-ink-950/15 text-ink-950 font-bold tracking-wider uppercase text-xs">
+                    Interactive Court Challenge
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-950 uppercase mt-3">
+                    VolleyHub Spike Arena
+                </h2>
+                <div class="w-24 h-2 bg-skyvolley border border-ink-950/20 mx-auto rounded-full mt-4 mb-4"></div>
+                <p class="text-base sm:text-lg text-ink-800">
+                    First to <strong>7 points</strong> wins the set! Use <strong>A / D</strong> or <strong>Left / Right Arrows</strong> to move, and <strong>W / Up / Space</strong> to jump and spike.
+                </p>
+            </div>
+
+            <!-- Arcade Console Frame -->
+            <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-ink-950 shadow-2xl">
+                <!-- Scoreboard & Controls Top Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b-2 border-slate-100">
+                    <!-- Player Score -->
+                    <div class="flex items-center gap-3 bg-skyvolley px-4 py-2 rounded-2xl border-2 border-ink-950">
+                        <span class="text-xs font-bold uppercase tracking-wider text-ink-950">You</span>
+                        <span id="player-score" class="font-display text-3xl font-bold text-ink-950">0</span>
+                    </div>
+
+                    <!-- Center Status & Sound Toggle -->
+                    <div class="flex items-center gap-3">
+                        <span id="rally-status" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-ink-950 font-bold text-xs uppercase tracking-wider border border-ink-950/10">
+                            Ready to Serve
+                        </span>
+                        <button id="sound-toggle-btn" class="px-3 py-1.5 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 border border-ink-950 text-xs font-bold uppercase cursor-pointer transition-all">
+                            🔊 Sound: ON
+                        </button>
+                    </div>
+
+                    <!-- CPU Score -->
+                    <div class="flex items-center gap-3 bg-sunvolley px-4 py-2 rounded-2xl border-2 border-ink-950">
+                        <span id="cpu-score" class="font-display text-3xl font-bold text-ink-950">0</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-ink-950">CPU Pro</span>
+                    </div>
+                </div>
+
+                <!-- Game Canvas Wrapper -->
+                <div class="relative rounded-2xl overflow-hidden border-2 border-ink-950 bg-sky-100 select-none">
+                    <canvas id="volleyCanvas" width="900" height="450" class="w-full h-auto block"></canvas>
+
+                    <!-- Start / Game Over Overlay -->
+                    <div id="game-overlay" class="absolute inset-0 bg-ink-950/75 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-sunvolley border-2 border-ink-950 flex items-center justify-center mb-4 shadow-lg">
+                            <svg class="w-9 h-9 text-ink-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 2a14.5 14.5 0 0 0 0 20"></path>
+                                <path d="M2 12a14.5 14.5 0 0 1 20 0"></path>
+                            </svg>
+                        </div>
+                        <h3 id="overlay-title" class="font-display text-4xl sm:text-5xl font-bold text-white uppercase tracking-wide">
+                            Ready For Kickoff?
+                        </h3>
+                        <p id="overlay-subtitle" class="text-skyvolley font-medium text-sm sm:text-base max-w-md mt-2 mb-6">
+                            Max 3 touches per side. Jump near the net to slam a power spike!
+                        </p>
+                        <button id="start-game-btn" class="px-8 py-3.5 rounded-xl bg-sunvolley hover:bg-sunvolley-dark text-ink-950 font-display text-xl font-bold uppercase tracking-wider border-2 border-ink-950 shadow-lg transition-transform hover:scale-105 cursor-pointer">
+                            Start Match
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Touch / Mobile Controls Bar -->
+                <div class="grid grid-cols-3 gap-3 mt-4 md:hidden">
+                    <button id="btn-left" class="py-3.5 rounded-xl bg-skyvolley active:bg-skyvolley-dark border-2 border-ink-950 font-display font-bold text-lg text-ink-950 uppercase">
+                        ◀ Left
+                    </button>
+                    <button id="btn-jump" class="py-3.5 rounded-xl bg-sunvolley active:bg-sunvolley-dark border-2 border-ink-950 font-display font-bold text-lg text-ink-950 uppercase">
+                        ▲ Jump / Spike
+                    </button>
+                    <button id="btn-right" class="py-3.5 rounded-xl bg-skyvolley active:bg-skyvolley-dark border-2 border-ink-950 font-display font-bold text-lg text-ink-950 uppercase">
+                        Right ▶
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game, Theme & Mobile Navigation Scripts -->
+    <script>
+        // Light & Dark Mode Toggle Logic
+        const htmlEl = document.documentElement;
+        const themeIcon = document.getElementById('theme-icon');
+        const themeLabel = document.getElementById('theme-label');
+        const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+
+        function syncThemeUI(isDark) {
+            const icon = isDark ? '☀️' : '🌙';
+            const label = isDark ? 'Light' : 'Dark';
+            if (themeIcon) themeIcon.textContent = icon;
+            if (themeLabel) themeLabel.textContent = label;
+            if (mobileThemeIcon) mobileThemeIcon.textContent = icon;
+        }
+
+        function toggleTheme() {
+            const isDark = !htmlEl.classList.contains('dark');
+            htmlEl.classList.toggle('dark', isDark);
+            localStorage.setItem('volleyhub-theme', isDark ? 'dark' : 'light');
+            syncThemeUI(isDark);
+        }
+
+        syncThemeUI(htmlEl.classList.contains('dark'));
+
+        document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+        document.getElementById('mobile-theme-btn')?.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Toggle (for index.html header)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // ==========================================
+        // VOLLEYHUB SPIKE ARENA - ARCADE MINI-GAME
+        // ==========================================
+        const canvas = document.getElementById('volleyCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const playerScoreEl = document.getElementById('player-score');
+        const cpuScoreEl = document.getElementById('cpu-score');
+        const rallyStatusEl = document.getElementById('rally-status');
+        const gameOverlay = document.getElementById('game-overlay');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlaySubtitle = document.getElementById('overlay-subtitle');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const soundToggleBtn = document.getElementById('sound-toggle-btn');
+
+        // Sound System (Tone.js)
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                Tone.start();
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled || !synth) return;
+            try {
+                if (type === 'hit') synth.triggerAttackRelease('C4', '16n');
+                if (type === 'spike') synth.triggerAttackRelease(['G4', 'C5'], '16n');
+                if (type === 'net') synth.triggerAttackRelease('A2', '16n');
+                if (type === 'score') synth.triggerAttackRelease(['C5', 'E5', 'G5'], '8n');
+                if (type === 'lose') synth.triggerAttackRelease(['E3', 'C3'], '8n');
+            } catch (e) {}
+        }
+
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggleBtn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+        });
+
+        // Court Constants
+        const W = canvas.width;
+        const H = canvas.height;
+        const GROUND_Y = H - 45;
+        const NET_X = W / 2;
+        const NET_WIDTH = 12;
+        const NET_HEIGHT = 135;
+        const GRAVITY = 0.42;
+        const WINNING_SCORE = 7;
+
+        // Game State
+        let gameRunning = false;
+        let playerScore = 0;
+        let cpuScore = 0;
+        let lastSideTouch = null;
+        let touchCount = 0;
+        let particles = [];
+
+        // Entities
+        const player = {
+            x: 200, y: GROUND_Y, r: 34,
+            vx: 0, vy: 0, speed: 6.5, jumpPower: -11.5,
+            color: '#91E2FF', border: '#090E1A'
+        };
+
+        const cpu = {
+            x: 700, y: GROUND_Y, r: 34,
+            vx: 0, vy: 0, speed: 5.4, jumpPower: -11,
+            color: '#F4FF91', border: '#090E1A'
+        };
+
+        const ball = {
+            x: 200, y: 160, r: 19,
+            vx: 0, vy: 0, rotation: 0,
+            isSpiked: false
+        };
+
+        // Keyboard & Touch Input
+        const keys = {};
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                if (gameRunning) e.preventDefault();
+            }
+            keys[e.code] = true;
+        });
+        window.addEventListener('keyup', (e) => keys[e.code] = false);
+
+        // Mobile Buttons
+        const bindTouch = (id, keyCode) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.addEventListener('touchstart', (e) => { e.preventDefault(); keys[keyCode] = true; });
+            btn.addEventListener('touchend', (e) => { e.preventDefault(); keys[keyCode] = false; });
+        };
+        bindTouch('btn-left', 'ArrowLeft');
+        bindTouch('btn-right', 'ArrowRight');
+        bindTouch('btn-jump', 'ArrowUp');
+
+        function spawnParticles(x, y, color) {
+            for (let i = 0; i < 12; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.5) * 8,
+                    life: 1,
+                    color
+                });
+            }
+        }
+
+        function resetPositions(server) {
+            player.x = 200; player.y = GROUND_Y; player.vx = 0; player.vy = 0;
+            cpu.x = 700; cpu.y = GROUND_Y; cpu.vx = 0; cpu.vy = 0;
+            ball.y = 160;
+            ball.vx = 0;
+            ball.vy = -2;
+            ball.isSpiked = false;
+            lastSideTouch = null;
+            touchCount = 0;
+
+            if (server === 'player') {
+                ball.x = 210;
+                rallyStatusEl.textContent = 'Your Serve!';
+            } else {
+                ball.x = 690;
+                rallyStatusEl.textContent = 'CPU Serve!';
+            }
+        }
+
+        function startNewMatch() {
+            initAudio();
+            playerScore = 0;
+            cpuScore = 0;
+            playerScoreEl.textContent = '0';
+            cpuScoreEl.textContent = '0';
+            resetPositions('player');
+            gameOverlay.classList.add('hidden');
+            gameRunning = true;
+            requestAnimationFrame(gameLoop);
+        }
+
+        startGameBtn.addEventListener('click', startNewMatch);
+
+        function handlePoint(winner, reason) {
+            if (winner === 'player') {
+                playerScore++;
+                playerScoreEl.textContent = playerScore;
+                playSound('score');
+                spawnParticles(ball.x, ball.y, '#91E2FF');
+            } else {
+                cpuScore++;
+                cpuScoreEl.textContent = cpuScore;
+                playSound('lose');
+                spawnParticles(ball.x, ball.y, '#F4FF91');
+            }
+
+            rallyStatusEl.textContent = reason;
+
+            if (playerScore >= WINNING_SCORE || cpuScore >= WINNING_SCORE) {
+                gameRunning = false;
+                const won = playerScore >= WINNING_SCORE;
+                overlayTitle.textContent = won ? '🏆 Set Victory!' : 'CPU Wins The Set';
+                overlaySubtitle.textContent = `Final Score: You ${playerScore} — ${cpuScore} CPU Pro`;
+                startGameBtn.textContent = 'Play Again';
+                gameOverlay.classList.remove('hidden');
+            } else {
+                resetPositions(winner);
+            }
+        }
+
+        function collideEntityWithBall(entity, sideName) {
+            const dx = ball.x - entity.x;
+            const dy = ball.y - (entity.y - entity.r * 0.4);
+            const dist = Math.hypot(dx, dy);
+            const minDist = ball.r + entity.r;
+
+            if (dist < minDist) {
+                if (lastSideTouch === sideName) {
+                    touchCount++;
+                } else {
+                    lastSideTouch = sideName;
+                    touchCount = 1;
+                }
+
+                rallyStatusEl.textContent = `${sideName === 'player' ? 'Your' : 'CPU'} Touch: ${touchCount} / 3`;
+
+                if (touchCount > 3) {
+                    handlePoint(sideName === 'player' ? 'cpu' : 'player', '4-Hit Violation!');
+                    return;
+                }
+
+                const angle = Math.atan2(dy, dx);
+                const isAirborne = entity.y < GROUND_Y - 12;
+                const power = isAirborne ? 13.5 : 10.5;
+
+                ball.vx = Math.cos(angle) * power + (sideName === 'player' ? 2.5 : -2.5);
+                ball.vy = Math.min(Math.sin(angle) * power, isAirborne ? -5 : -9.5);
+                ball.isSpiked = isAirborne;
+
+                ball.x = entity.x + Math.cos(angle) * (minDist + 2);
+                ball.y = (entity.y - entity.r * 0.4) + Math.sin(angle) * (minDist + 2);
+
+                playSound(isAirborne ? 'spike' : 'hit');
+                spawnParticles(ball.x, ball.y, entity.color);
+            }
+        }
+
+        function update() {
+            // Player Movement
+            if (keys['ArrowLeft'] || keys['KeyA']) player.vx = -player.speed;
+            else if (keys['ArrowRight'] || keys['KeyD']) player.vx = player.speed;
+            else player.vx *= 0.8;
+
+            if ((keys['ArrowUp'] || keys['KeyW'] || keys['Space']) && player.y >= GROUND_Y) {
+                player.vy = player.jumpPower;
+            }
+
+            player.x += player.vx;
+            player.y += player.vy;
+            if (player.y < GROUND_Y) player.vy += GRAVITY;
+            else { player.y = GROUND_Y; player.vy = 0; }
+
+            // Constrain Player to Left Court
+            if (player.x - player.r < 10) player.x = 10 + player.r;
+            if (player.x + player.r > NET_X - NET_WIDTH / 2 - 4) {
+                player.x = NET_X - NET_WIDTH / 2 - 4 - player.r;
+            }
+
+            // Smart CPU AI
+            let targetX = 680;
+            if (ball.x > NET_X - 40) {
+                targetX = ball.x + 15;
+                if (ball.y > GROUND_Y - 140 && Math.abs(ball.x - cpu.x) < 55 && cpu.y >= GROUND_Y) {
+                    cpu.vy = cpu.jumpPower;
+                }
+            }
+
+            if (cpu.x < targetX - 8) cpu.vx = cpu.speed;
+            else if (cpu.x > targetX + 8) cpu.vx = -cpu.speed;
+            else cpu.vx *= 0.8;
+
+            cpu.x += cpu.vx;
+            cpu.y += cpu.vy;
+            if (cpu.y < GROUND_Y) cpu.vy += GRAVITY;
+            else { cpu.y = GROUND_Y; cpu.vy = 0; }
+
+            // Constrain CPU to Right Court
+            if (cpu.x + cpu.r > W - 10) cpu.x = W - 10 - cpu.r;
+            if (cpu.x - cpu.r < NET_X + NET_WIDTH / 2 + 4) {
+                cpu.x = NET_X + NET_WIDTH / 2 + 4 + cpu.r;
+            }
+
+            // Ball Physics
+            ball.vy += GRAVITY * 0.72;
+            ball.x += ball.vx;
+            ball.y += ball.vy;
+            ball.rotation += ball.vx * 0.04;
+
+            // Side Walls Bounce
+            if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -0.85; }
+            if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx *= -0.85; }
+
+            // Net Collision
+            const netTop = GROUND_Y - NET_HEIGHT;
+            if (
+                ball.x + ball.r > NET_X - NET_WIDTH / 2 &&
+                ball.x - ball.r < NET_X + NET_WIDTH / 2 &&
+                ball.y + ball.r > netTop
+            ) {
+                playSound('net');
+                if (ball.y < netTop + 12) {
+                    ball.y = netTop - ball.r;
+                    ball.vy = -Math.abs(ball.vy) * 0.75;
+                } else {
+                    ball.vx *= -0.8;
+                    ball.x += ball.vx > 0 ? 6 : -6;
+                }
+            }
+
+            // Player & CPU Hits
+            collideEntityWithBall(player, 'player');
+            collideEntityWithBall(cpu, 'cpu');
+
+            // Ground Scoring Check
+            if (ball.y + ball.r >= GROUND_Y) {
+                if (ball.x < NET_X) {
+                    handlePoint('cpu', 'Ball Grounded on Left!');
+                } else {
+                    handlePoint('player', 'Ace / Spike Point!');
+                }
+            }
+
+            // Update Particles
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.04;
+            });
+            particles = particles.filter(p => p.life > 0);
+        }
+
+        function drawPlayerCharacter(entity, label) {
+            ctx.save();
+            // Shadow
+            ctx.fillStyle = 'rgba(9, 14, 26, 0.15)';
+            ctx.beginPath();
+            ctx.ellipse(entity.x, GROUND_Y + 4, entity.r * 0.85, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Dome Body
+            ctx.fillStyle = entity.color;
+            ctx.strokeStyle = entity.border;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(entity.x, entity.y, entity.r, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Visor / Headband
+            ctx.fillStyle = '#090E1A';
+            ctx.fillRect(entity.x - entity.r + 4, entity.y - 16, (entity.r - 4) * 2, 6);
+
+            // Label
+            ctx.fillStyle = '#090E1A';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, entity.x, entity.y - 22);
+            ctx.restore();
+        }
+
+        function draw() {
+            // Sky Gradient Background
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+            skyGrad.addColorStop(0, '#E0F6FF');
+            skyGrad.addColorStop(1, '#FFFFFF');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, W, GROUND_Y);
+
+            // Court Floor
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+            ctx.strokeStyle = '#090E1A';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, GROUND_Y);
+            ctx.lineTo(W, GROUND_Y);
+            ctx.stroke();
+
+            // Court Attack Lines (3m lines)
+            ctx.strokeStyle = '#91E2FF';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(NET_X - 150, GROUND_Y + 2);
+            ctx.lineTo(NET_X - 150, H);
+            ctx.moveTo(NET_X + 150, GROUND_Y + 2);
+            ctx.lineTo(NET_X + 150, H);
+            ctx.stroke();
+
+            // Center Net Post & Mesh
+            const netTop = GROUND_Y - NET_HEIGHT;
+            ctx.fillStyle = '#090E1A';
+            ctx.fillRect(NET_X - NET_WIDTH / 2, netTop, NET_WIDTH, NET_HEIGHT);
+
+            // Top White Net Tape & Antenna
+            ctx.fillStyle = '#F4FF91';
+            ctx.fillRect(NET_X - NET_WIDTH / 2 - 2, netTop, NET_WIDTH + 4, 14);
+            ctx.strokeStyle = '#090E1A';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(NET_X - NET_WIDTH / 2 - 2, netTop, NET_WIDTH + 4, 14);
+
+            // Draw Players
+            drawPlayerCharacter(player, 'YOU');
+            drawPlayerCharacter(cpu, 'CPU');
+
+            // Spike Trail Effect
+            if (ball.isSpiked) {
+                ctx.fillStyle = 'rgba(244, 255, 145, 0.55)';
+                ctx.beginPath();
+                ctx.arc(ball.x - ball.vx * 1.4, ball.y - ball.vy * 1.4, ball.r * 0.85, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw Rotating Volleyball
+            ctx.save();
+            ctx.translate(ball.x, ball.y);
+            ctx.rotate(ball.rotation);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#090E1A';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(0, 0, ball.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Volleyball Seams (Sky & Sun Panels)
+            ctx.strokeStyle = '#090E1A';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(0, 0, ball.r * 0.7, -0.5, 1.8);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(-ball.r, 0);
+            ctx.quadraticCurveTo(0, -10, ball.r, 0);
+            ctx.stroke();
+            ctx.restore();
+
+            // Particles
+            particles.forEach(p => {
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.strokeStyle = '#090E1A';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Initial static frame render
+        draw();
+    </script>
+</body>
+</html>

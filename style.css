@@ -1,0 +1,185 @@
+/* Custom CSS Variables & Base Styles */
+:root {
+    --skyvolley: #91E2FF;
+    --skyvolley-light: #C4F0FF;
+    --skyvolley-dark: #5ACCF5;
+    --sunvolley: #F4FF91;
+    --sunvolley-light: #F9FFC4;
+    --sunvolley-dark: #E2F259;
+    --ink-800: #1E293B;
+    --ink-900: #0F172A;
+    --ink-950: #090E1A;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+    background-color: var(--sunvolley);
+    color: var(--ink-950);
+}
+
+/* Custom Typography */
+.font-sans {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-display {
+    font-family: 'Oswald', sans-serif;
+}
+
+/* Custom Brand Colors (replacing inline tailwind.config) */
+.bg-skyvolley { background-color: var(--skyvolley); }
+.bg-skyvolley\/95 { background-color: rgba(145, 226, 255, 0.95); }
+.bg-skyvolley\/30 { background-color: rgba(145, 226, 255, 0.30); }
+.hover\:bg-skyvolley:hover { background-color: var(--skyvolley); }
+.hover\:bg-skyvolley\/20:hover { background-color: rgba(145, 226, 255, 0.20); }
+.hover\:bg-skyvolley-dark\/40:hover { background-color: rgba(90, 204, 245, 0.40); }
+
+.border-skyvolley { border-color: var(--skyvolley); }
+.border-skyvolley-dark\/40 { border-color: rgba(90, 204, 245, 0.40); }
+
+.bg-sunvolley { background-color: var(--sunvolley); }
+.bg-sunvolley\/40 { background-color: rgba(244, 255, 145, 0.40); }
+.hover\:bg-sunvolley-dark:hover { background-color: var(--sunvolley-dark); }
+.border-sunvolley-dark { border-color: var(--sunvolley-dark); }
+
+.text-sunvolley { color: var(--sunvolley); }
+.text-ink-800 { color: var(--ink-800); }
+.text-ink-900 { color: var(--ink-900); }
+.text-ink-950 { color: var(--ink-950); }
+
+.bg-ink-950 { background-color: var(--ink-950); }
+.bg-ink-950\/60 { background-color: rgba(9, 14, 26, 0.60); }
+.hover\:bg-ink-800:hover { background-color: var(--ink-800); }
+.border-ink-900 { border-color: var(--ink-900); }
+.border-ink-950 { border-color: var(--ink-950); }
+.hover\:border-ink-950:hover { border-color: var(--ink-950); }
+.border-ink-900\/10 { border-color: rgba(15, 23, 42, 0.10); }
+.border-ink-900\/15 { border-color: rgba(15, 23, 42, 0.15); }
+.border-ink-900\/20 { border-color: rgba(15, 23, 42, 0.20); }
+.border-ink-950\/10 { border-color: rgba(9, 14, 26, 0.10); }
+.border-ink-950\/15 { border-color: rgba(9, 14, 26, 0.15); }
+.border-ink-950\/20 { border-color: rgba(9, 14, 26, 0.20); }
+.hover\:text-ink-950:hover { color: var(--ink-950); }
+
+/* Custom Scale Utility */
+.group:hover .group-hover\:scale-102 {
+    transform: scale(1.02);
+}
+
+/* =========================================
+   Dark Mode Theme Overrides (html.dark)
+   ========================================= */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-slate-50,
+html.dark .bg-white {
+    background-color: var(--ink-950);
+    color: #F8FAFC;
+}
+
+/* Header & Hero */
+html.dark .bg-skyvolley\/95 {
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom-color: rgba(145, 226, 255, 0.2);
+}
+
+html.dark .bg-skyvolley {
+    background-color: #102433;
+    color: #F8FAFC;
+}
+
+html.dark #mobile-menu {
+    background-color: var(--ink-900);
+    border-top-color: rgba(145, 226, 255, 0.2);
+}
+
+/* Theme Toggle Button in Dark Mode */
+html.dark #theme-toggle-btn,
+html.dark #mobile-theme-btn {
+    background-color: var(--ink-800);
+    color: var(--sunvolley);
+    border-color: rgba(244, 255, 145, 0.4);
+}
+
+html.dark #theme-toggle-btn:hover {
+    background-color: var(--ink-900);
+}
+
+/* Cards & Panels */
+html.dark .featured-card,
+html.dark .product-card,
+html.dark .perk-card,
+html.dark .bundle-price-box,
+html.dark #cart-panel,
+html.dark .cart-item-row,
+html.dark .bg-skyvolley\/30 {
+    background-color: var(--ink-900);
+    border-color: rgba(145, 226, 255, 0.25);
+}
+
+html.dark .product-card:hover {
+    border-color: var(--sunvolley);
+}
+
+html.dark .product-card .border-slate-200,
+html.dark #cart-panel .border-slate-100 {
+    border-color: rgba(148, 163, 184, 0.15);
+}
+
+/* Typography in Dark Mode (preserve dark text on bright sunvolley/skyvolley badges) */
+html.dark .text-ink-950,
+html.dark .text-ink-900,
+html.dark .text-ink-800 {
+    color: #F1F5F9;
+}
+
+html.dark .bg-sunvolley .text-ink-950,
+html.dark .bg-sunvolley .text-ink-900,
+html.dark .bg-sunvolley.text-ink-950,
+html.dark .bg-skyvolley.text-ink-950,
+html.dark .bg-skyvolley .text-ink-950 {
+    color: var(--ink-950);
+}
+
+html.dark .bg-skyvolley .bg-skyvolley .text-ink-950 {
+    color: var(--skyvolley);
+}
+
+/* Filter Pills */
+html.dark .filter-btn:not(.active) {
+    background-color: var(--ink-800);
+    color: #F1F5F9;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .filter-btn:not(.active):hover {
+    background-color: #1E3A4C;
+    color: #FFFFFF;
+}
+
+html.dark .filter-btn.active {
+    background-color: var(--sunvolley);
+    color: var(--ink-950);
+    border-color: var(--sunvolley);
+}
+
+/* SVG Icons inside dark product boxes */
+html.dark .product-card svg,
+html.dark .perk-card svg {
+    color: var(--skyvolley);
+}
+
+html.dark .perk-card .bg-sunvolley svg {
+    color: var(--ink-950);
+}
